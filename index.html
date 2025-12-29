@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toolsedge - Multi Tool Hub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --bg-color: #1E1E2F;
+            --text-color: #EAEAEA;
+            --header-bg: #2B2D42;
+            --accent-color: #FFD700;
+            --accent-hover: #E6C200;
+            --card-bg: #3A3D5B;
+            --card-hover-bg: #FFD700;
+            --card-hover-text: #1E1E2F;
+            --shadow-color: rgba(255, 215, 0, 0.2);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-bottom: 30px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--header-bg);
+            padding: 1.5rem 2rem;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        .logo-icon {
+            color: var(--accent-color);
+            font-size: 2.2rem;
+        }
+
+        h1 {
+            color: var(--accent-color);
+            font-size: 2.8rem;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            color: #aaa;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .tools-intro {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            padding: 0 1rem;
+        }
+
+        .tools-intro h2 {
+            color: var(--accent-color);
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .tools-intro p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+            color: #ccc;
+        }
+
+        /* Tools Grid */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        /* Tool Card */
+        .tool-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.8rem;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 215, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tool-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--accent-color), transparent);
+        }
+
+        .tool-card:hover {
+            background-color: var(--card-hover-bg);
+            color: var(--card-hover-text);
+            transform: translateY(-8px);
+            box-shadow: 0 12px 20px var(--shadow-color);
+        }
+
+        .tool-card:hover .tool-icon {
+            color: var(--card-hover-text);
+            transform: scale(1.1);
+        }
+
+        .tool-card:hover .tool-title {
+            color: var(--card-hover-text);
+        }
+
+        .tool-card:hover .tool-description {
+            color: #333;
+        }
+
+        .tool-icon {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            margin-bottom: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .tool-title {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+            transition: color 0.3s ease;
+        }
+
+        .tool-description {
+            margin-bottom: 1.8rem;
+            flex-grow: 1;
+            color: #ccc;
+            transition: color 0.3s ease;
+        }
+
+        /* Button Styles */
+        .tool-button {
+            background-color: var(--accent-color);
+            color: var(--bg-color);
+            border: none;
+            padding: 0.9rem 1.5rem;
+            border-radius: 5px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            align-self: flex-start;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .tool-button:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .tool-button:active {
+            transform: translateY(0);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 1.5rem;
+            color: #aaa;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .copyright {
+            font-size: 0.95rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .tools-grid {
+                gap: 20px;
+            }
+            
+            .tool-card {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .tools-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            h1 {
+                font-size: 2.3rem;
+            }
+            
+            .tools-intro h2 {
+                font-size: 1.9rem;
+            }
+            
+            .tool-title {
+                font-size: 1.6rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            header {
+                padding: 1.2rem 1rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .logo-icon {
+                font-size: 1.8rem;
+            }
+            
+            main {
+                padding: 1.5rem 1rem;
+            }
+            
+            .tool-card {
+                padding: 1.2rem;
+            }
+            
+            .tool-button {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="logo-container">
+            <i class="fas fa-tools logo-icon"></i>
+            <h1>Toolsedge</h1>
+        </div>
+        <p class="tagline">Your premium multi-tool hub for all media and calculation needs</p>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <section class="tools-intro">
+            <h2>Multi Tool Hub</h2>
+            <p>Access a suite of powerful tools designed to simplify your tasks. From media conversion to financial calculations, Toolsedge has everything you need in one place.</p>
+        </section>
+
+        <!-- Tools Grid -->
+        <section class="tools-grid">
+            <!-- Image Converter Tool -->
+            <div class="tool-card">
+                <i class="fas fa-file-image tool-icon"></i>
+                <h2 class="tool-title">Image Converter</h2>
+                <p class="tool-description">Convert images between different formats like JPG, PNG, WEBP, and more with high quality output.</p>
+                <button class="tool-button" data-tool="Image Converter">Use Tool</button>
+            </div>
+
+            <!-- Image Compressor Tool -->
+            <div class="tool-card">
+                <i class="fas fa-compress-alt tool-icon"></i>
+                <h2 class="tool-title">Image Compressor</h2>
+                <p class="tool-description">Reduce image file sizes without noticeable quality loss. Perfect for web optimization.</p>
+                <button class="tool-button" data-tool="Image Compressor">Use Tool</button>
+            </div>
+
+            <!-- Image Crop Tool -->
+            <div class="tool-card">
+                <i class="fas fa-crop-alt tool-icon"></i>
+                <h2 class="tool-title">Image Crop</h2>
+                <p class="tool-description">Crop and resize images to specific dimensions. Maintain aspect ratios or customize freely.</p>
+                <button class="tool-button" data-tool="Image Crop">Use Tool</button>
+            </div>
+
+            <!-- Video Converter Tool -->
+            <div class="tool-card">
+                <i class="fas fa-file-video tool-icon"></i>
+                <h2 class="tool-title">Video Converter</h2>
+                <p class="tool-description">Convert videos between MP4, AVI, MOV, MKV and other popular formats with customizable settings.</p>
+                <button class="tool-button" data-tool="Video Converter">Use Tool</button>
+            </div>
+
+            <!-- Age Calculator Tool -->
+            <div class="tool-card">
+                <i class="fas fa-birthday-cake tool-icon"></i>
+                <h2 class="tool-title">Age Calculator</h2>
+                <p class="tool-description">Calculate exact age in years, months, and days. Perfect for personal or professional use.</p>
+                <button class="tool-button" data-tool="Age Calculator">Use Tool</button>
+            </div>
+
+            <!-- EMI Calculator Tool -->
+            <div class="tool-card">
+                <i class="fas fa-calculator tool-icon"></i>
+                <h2 class="tool-title">EMI Calculator</h2>
+                <p class="tool-description">Calculate Equated Monthly Installments for loans with detailed breakdown of principal and interest.</p>
+                <button class="tool-button" data-tool="EMI Calculator">Use Tool</button>
+            </div>
+
+            <!-- SIP Calculator Tool -->
+            <div class="tool-card">
+                <i class="fas fa-chart-line tool-icon"></i>
+                <h2 class="tool-title">SIP Calculator</h2>
+                <p class="tool-description">Plan your Systematic Investment Plan returns with projections and growth visualizations.</p>
+                <button class="tool-button" data-tool="SIP Calculator">Use Tool</button>
+            </div>
+
+            <!-- Audio Trim Tool -->
+            <div class="tool-card">
+                <i class="fas fa-music tool-icon"></i>
+                <h2 class="tool-title">Audio Trim</h2>
+                <p class="tool-description">Trim audio files to desired length. Supports MP3, WAV, AAC and other common audio formats.</p>
+                <button class="tool-button" data-tool="Audio Trim">Use Tool</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p class="copyright">© 2023 Toolsedge - Multi Tool Hub. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get all tool buttons
+            const toolButtons = document.querySelectorAll('.tool-button');
+            
+            // Add click event to each button
+            toolButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const toolName = this.getAttribute('data-tool');
+                    
+                    // Show alert message
+                    alert(`Redirecting to ${toolName}...\n\nThis is a demo. In a real application, you would be navigated to the tool page.`);
+                    
+                    // Visual feedback for button click
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 200);
+                });
+            });
+            
+            // Add keyboard accessibility
+            toolButtons.forEach(button => {
+                button.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        this.click();
+                    }
+                });
+            });
+            
+            // Add hover effect for better UX
+            const toolCards = document.querySelectorAll('.tool-card');
+            toolCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.zIndex = '10';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.zIndex = '1';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
